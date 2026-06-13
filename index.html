@@ -1,0 +1,1237 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ศูนย์รวมบริการกระทรวงการคลัง</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&family=Noto+Serif+Thai:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --gold: #C9A84C;
+  --gold-light: #F5E6B8;
+  --gold-dark: #8B6914;
+  --navy: #0D2B5E;
+  --navy-mid: #1A3F7A;
+  --navy-light: #E8EEF8;
+  --navy-pale: #F2F5FB;
+  --teal: #1D7A6E;
+  --teal-light: #E0F2EF;
+  --text-primary: #1A1A2E;
+  --text-secondary: #4A5568;
+  --text-muted: #8A94A6;
+  --border: #DDE3EE;
+  --white: #FFFFFF;
+  --bg: #F7F8FC;
+  --shadow-sm: 0 1px 3px rgba(13,43,94,0.08);
+  --shadow-md: 0 4px 16px rgba(13,43,94,0.12);
+  --radius: 10px;
+  --radius-lg: 16px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Sarabun', sans-serif;
+  background: var(--bg);
+  color: var(--text-primary);
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+/* NAV */
+nav {
+  background: var(--navy);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.18);
+}
+.nav-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+}
+.nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+}
+.nav-logo {
+  width: 40px;
+  height: 40px;
+  background: var(--gold);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--navy);
+  font-family: 'Noto Serif Thai', serif;
+  flex-shrink: 0;
+}
+.nav-title {
+  color: var(--white);
+  font-weight: 600;
+  font-size: 15px;
+  line-height: 1.3;
+}
+.nav-title span {
+  display: block;
+  color: var(--gold-light);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.5px;
+}
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  list-style: none;
+}
+.nav-links a {
+  color: rgba(255,255,255,0.8);
+  text-decoration: none;
+  padding: 6px 14px;
+  border-radius: 6px;
+  font-size: 14px;
+  transition: all 0.2s;
+}
+.nav-links a:hover {
+  background: rgba(255,255,255,0.1);
+  color: var(--white);
+}
+.nav-search {
+  display: flex;
+  align-items: center;
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 8px;
+  padding: 6px 14px;
+  gap: 8px;
+}
+.nav-search input {
+  background: none;
+  border: none;
+  outline: none;
+  color: var(--white);
+  font-family: 'Sarabun', sans-serif;
+  font-size: 14px;
+  width: 180px;
+}
+.nav-search input::placeholder { color: rgba(255,255,255,0.5); }
+.nav-search svg { color: rgba(255,255,255,0.6); flex-shrink: 0; }
+
+/* TOP BAR */
+.topbar {
+  background: var(--gold);
+  padding: 6px 24px;
+}
+.topbar-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12.5px;
+  color: var(--navy);
+  font-weight: 500;
+}
+.topbar-links {
+  display: flex;
+  gap: 16px;
+  list-style: none;
+}
+.topbar-links a {
+  color: var(--navy);
+  text-decoration: none;
+  opacity: 0.8;
+  transition: opacity 0.2s;
+}
+.topbar-links a:hover { opacity: 1; }
+
+/* HERO */
+.hero {
+  background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 60%, #1A5276 100%);
+  padding: 60px 24px 80px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -60px; right: -60px;
+  width: 320px; height: 320px;
+  background: rgba(201,168,76,0.08);
+  border-radius: 50%;
+}
+.hero::after {
+  content: '';
+  position: absolute;
+  bottom: -80px; left: -80px;
+  width: 400px; height: 400px;
+  background: rgba(201,168,76,0.05);
+  border-radius: 50%;
+}
+.hero-inner {
+  max-width: 700px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(201,168,76,0.15);
+  border: 1px solid rgba(201,168,76,0.3);
+  color: var(--gold-light);
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  margin-bottom: 20px;
+}
+.hero h1 {
+  font-family: 'Noto Serif Thai', serif;
+  font-size: 36px;
+  font-weight: 700;
+  color: var(--white);
+  line-height: 1.4;
+  margin-bottom: 14px;
+}
+.hero h1 span { color: var(--gold); }
+.hero p {
+  color: rgba(255,255,255,0.75);
+  font-size: 16px;
+  max-width: 560px;
+  margin: 0 auto 32px;
+}
+.hero-search {
+  display: flex;
+  max-width: 540px;
+  margin: 0 auto;
+  background: var(--white);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+}
+.hero-search input {
+  flex: 1;
+  border: none;
+  outline: none;
+  padding: 14px 20px;
+  font-family: 'Sarabun', sans-serif;
+  font-size: 15px;
+  color: var(--text-primary);
+  background: none;
+}
+.hero-search button {
+  background: var(--gold);
+  border: none;
+  padding: 14px 24px;
+  cursor: pointer;
+  color: var(--navy);
+  font-family: 'Sarabun', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  transition: background 0.2s;
+  white-space: nowrap;
+}
+.hero-search button:hover { background: var(--gold-dark); color: var(--white); }
+.hero-stats {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  margin-top: 40px;
+}
+.hero-stat {
+  text-align: center;
+}
+.hero-stat-num {
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--gold);
+  font-family: 'Noto Serif Thai', serif;
+}
+.hero-stat-label {
+  font-size: 12px;
+  color: rgba(255,255,255,0.6);
+  margin-top: 2px;
+}
+
+/* MAIN CONTENT */
+.main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px 60px;
+}
+
+/* SECTION HEADERS */
+.section-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin: 48px 0 24px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--border);
+}
+.section-head-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.section-icon {
+  width: 36px;
+  height: 36px;
+  background: var(--navy-light);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--navy);
+  flex-shrink: 0;
+}
+.section-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--navy);
+  font-family: 'Noto Serif Thai', serif;
+}
+.section-sub {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+.see-all {
+  font-size: 13px;
+  color: var(--navy-mid);
+  text-decoration: none;
+  font-weight: 500;
+  padding: 6px 14px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+.see-all:hover {
+  background: var(--navy-light);
+  border-color: var(--navy);
+}
+
+/* DEPT GRID */
+.dept-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 14px;
+}
+.dept-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 20px 16px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.25s;
+  text-decoration: none;
+  display: block;
+  position: relative;
+  overflow: hidden;
+}
+.dept-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: var(--dept-color, var(--navy));
+  transform: scaleX(0);
+  transition: transform 0.25s;
+  transform-origin: left;
+}
+.dept-card:hover {
+  border-color: var(--dept-color, var(--navy));
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+.dept-card:hover::before { transform: scaleX(1); }
+.dept-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 12px;
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--white);
+}
+.dept-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: 1.4;
+}
+.dept-abbr {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+.dept-badge {
+  display: inline-block;
+  font-size: 10px;
+  background: var(--dept-bg, var(--navy-light));
+  color: var(--dept-text, var(--navy));
+  padding: 2px 8px;
+  border-radius: 10px;
+  margin-top: 8px;
+  font-weight: 500;
+}
+
+/* SERVICES GRID */
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 14px;
+}
+.service-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  text-decoration: none;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  transition: all 0.2s;
+  cursor: pointer;
+}
+.service-card:hover {
+  border-color: var(--teal);
+  box-shadow: var(--shadow-sm);
+  transform: translateY(-1px);
+}
+.service-ico {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 20px;
+}
+.service-content { flex: 1; min-width: 0; }
+.service-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: 1.4;
+}
+.service-desc {
+  font-size: 12.5px;
+  color: var(--text-muted);
+  margin-top: 4px;
+  line-height: 1.5;
+}
+.service-tag {
+  display: inline-block;
+  font-size: 10px;
+  padding: 2px 8px;
+  border-radius: 10px;
+  margin-top: 8px;
+  font-weight: 500;
+}
+
+/* NEWS GRID */
+.news-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 20px;
+}
+.news-featured {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  text-decoration: none;
+  display: block;
+  transition: all 0.2s;
+  cursor: pointer;
+}
+.news-featured:hover { box-shadow: var(--shadow-md); }
+.news-img {
+  height: 200px;
+  background: linear-gradient(135deg, var(--navy) 0%, var(--teal) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+.news-img-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  padding: 16px;
+  background: linear-gradient(transparent, rgba(0,0,0,0.5));
+}
+.news-cat-badge {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 10px;
+  background: var(--gold);
+  color: var(--navy);
+  letter-spacing: 0.3px;
+}
+.news-img-icon {
+  font-size: 48px;
+  color: rgba(255,255,255,0.15);
+}
+.news-body { padding: 20px; }
+.news-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+.news-dot {
+  width: 3px; height: 3px;
+  background: var(--text-muted);
+  border-radius: 50%;
+}
+.news-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.5;
+  margin-bottom: 8px;
+}
+.news-excerpt {
+  font-size: 13.5px;
+  color: var(--text-secondary);
+  line-height: 1.65;
+}
+.news-list { display: flex; flex-direction: column; gap: 8px; }
+.news-item {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  text-decoration: none;
+  display: flex;
+  gap: 12px;
+  transition: all 0.2s;
+  cursor: pointer;
+}
+.news-item:hover { border-color: var(--navy); box-shadow: var(--shadow-sm); }
+.news-item-date {
+  width: 38px;
+  text-align: center;
+  flex-shrink: 0;
+}
+.news-item-date-day {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--navy);
+  line-height: 1;
+}
+.news-item-date-month {
+  font-size: 10px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+.news-item-content { flex: 1; min-width: 0; }
+.news-item-title {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: 1.4;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.news-item-tag {
+  font-size: 10px;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+/* ALERTS */
+.alert-strip {
+  background: #FFF8E7;
+  border: 1px solid #F5E6B8;
+  border-radius: var(--radius);
+  padding: 12px 16px;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  margin-top: 32px;
+}
+.alert-strip-icon {
+  width: 28px; height: 28px;
+  background: #F5A623;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  color: white; font-size: 14px; font-weight: 700;
+  flex-shrink: 0; margin-top: 1px;
+}
+.alert-strip-title {
+  font-size: 13.5px; font-weight: 600; color: #7B4F00;
+}
+.alert-strip-text { font-size: 13px; color: #8B6914; line-height: 1.5; }
+
+/* QUICK LINKS */
+.quick-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+  margin-top: 10px;
+}
+.quick-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px 12px;
+  text-align: center;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.2s;
+}
+.quick-card:hover {
+  background: var(--navy);
+  border-color: var(--navy);
+}
+.quick-card:hover .quick-icon { background: rgba(255,255,255,0.15); color: var(--white); }
+.quick-card:hover .quick-label { color: var(--white); }
+.quick-icon {
+  width: 40px; height: 40px;
+  background: var(--navy-light);
+  border-radius: 8px;
+  margin: 0 auto 10px;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--navy);
+  font-size: 18px;
+  transition: all 0.2s;
+}
+.quick-label {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: 1.4;
+  transition: color 0.2s;
+}
+
+/* FOOTER */
+footer {
+  background: var(--navy);
+  color: rgba(255,255,255,0.75);
+  padding: 40px 24px 24px;
+  margin-top: 40px;
+}
+.footer-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 32px;
+  padding-bottom: 32px;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+.footer-brand-name {
+  font-family: 'Noto Serif Thai', serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 8px;
+}
+.footer-brand-desc {
+  font-size: 13px;
+  line-height: 1.6;
+  max-width: 260px;
+}
+.footer-col-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--gold-light);
+  margin-bottom: 12px;
+  letter-spacing: 0.5px;
+}
+.footer-links {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.footer-links a {
+  color: rgba(255,255,255,0.65);
+  text-decoration: none;
+  font-size: 13px;
+  transition: color 0.2s;
+}
+.footer-links a:hover { color: var(--gold-light); }
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 20px;
+  font-size: 12px;
+  color: rgba(255,255,255,0.4);
+}
+.footer-bottom a {
+  color: rgba(255,255,255,0.5);
+  text-decoration: none;
+}
+
+/* TABS */
+.tabs {
+  display: flex;
+  gap: 4px;
+  border-bottom: 2px solid var(--border);
+  margin-bottom: 20px;
+}
+.tab-btn {
+  padding: 8px 18px;
+  border: none;
+  background: none;
+  font-family: 'Sarabun', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -2px;
+  transition: all 0.2s;
+}
+.tab-btn:hover { color: var(--navy); }
+.tab-btn.active { color: var(--navy); border-bottom-color: var(--navy); font-weight: 600; }
+
+/* ANNOUNCEMENT TICKER */
+.ticker-wrap {
+  background: var(--navy-light);
+  border: 1px solid #C5D3E8;
+  border-radius: 8px;
+  padding: 10px 16px;
+  margin: 24px 0 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  overflow: hidden;
+}
+.ticker-label {
+  background: var(--navy);
+  color: var(--white);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 4px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  letter-spacing: 0.5px;
+}
+.ticker-text {
+  font-size: 13.5px;
+  color: var(--navy);
+  font-weight: 500;
+  overflow: hidden;
+  white-space: nowrap;
+  animation: ticker 20s linear infinite;
+}
+@keyframes ticker {
+  0% { transform: translateX(100%); }
+  100% { transform: translateX(-100%); }
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .hero h1 { font-size: 26px; }
+  .news-grid { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+  .quick-grid { grid-template-columns: repeat(3, 1fr); }
+  .dept-grid { grid-template-columns: repeat(2, 1fr); }
+  .nav-links, .nav-search { display: none; }
+  .hero-stats { gap: 20px; }
+  .hero-stat-num { font-size: 20px; }
+}
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <div class="topbar-inner">
+    <span>กระทรวงการคลัง — Ministry of Finance Thailand</span>
+    <ul class="topbar-links">
+      <li><a href="#">ผู้พิการ</a></li>
+      <li><a href="#">ขนาดตัวอักษร</a></li>
+      <li><a href="#">English</a></li>
+      <li><a href="#">แผนผังเว็บไซต์</a></li>
+    </ul>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a class="nav-brand" href="#">
+      <div class="nav-logo">ก</div>
+      <div class="nav-title">
+        กระทรวงการคลัง
+        <span>Ministry of Finance of Thailand</span>
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#">หน่วยงานในสังกัด</a></li>
+      <li><a href="#">บริการออนไลน์</a></li>
+      <li><a href="#">ข่าวสาร</a></li>
+      <li><a href="#">กฎหมาย</a></li>
+      <li><a href="#">ติดต่อ</a></li>
+    </ul>
+    <div class="nav-search">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input type="text" placeholder="ค้นหาบริการ...">
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-badge">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      ศูนย์บริการข้อมูลและบริการออนไลน์กระทรวงการคลัง
+    </div>
+    <h1>บริการ<span>กระทรวงการคลัง</span><br>ครบในที่เดียว</h1>
+    <p>รวมผลิตภัณฑ์ บริการ และระบบออนไลน์จากทุกหน่วยงานในสังกัดกระทรวงการคลัง เข้าถึงได้ง่าย สะดวก รวดเร็ว</p>
+    <div class="hero-search">
+      <input type="text" placeholder="ค้นหาบริการ เช่น ยื่นภาษี ตรวจสลาก สินเชื่อ...">
+      <button>🔍 ค้นหา</button>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="hero-stat-num">15+</div>
+        <div class="hero-stat-label">หน่วยงานในสังกัด</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">200+</div>
+        <div class="hero-stat-label">บริการออนไลน์</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">24/7</div>
+        <div class="hero-stat-label">เข้าถึงได้ตลอดเวลา</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="main">
+
+  <!-- TICKER -->
+  <div class="ticker-wrap">
+    <span class="ticker-label">ข่าวด่วน</span>
+    <div class="ticker-text">
+      กรมสรรพากรขยายเวลายื่นแบบ ภ.ง.ด.90/91 ประจำปีภาษี 2567 ถึง 31 สิงหาคม 2568 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+      กรมบัญชีกลางออกหลักเกณฑ์การเบิกจ่ายค่ารักษาพยาบาลใหม่ มีผลบังคับ 1 ก.ค. 2568 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+      กองสลากฯ จำหน่ายสลากกินแบ่งรัฐบาลงวดประจำวันที่ 16 มิ.ย. 2568 ราคาใบละ 80 บาท
+    </div>
+  </div>
+
+  <!-- QUICK LINKS -->
+  <div class="section-head" style="margin-top: 40px;">
+    <div class="section-head-left">
+      <div class="section-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+      </div>
+      <div>
+        <div class="section-title">บริการยอดนิยม</div>
+        <div class="section-sub">บริการที่ประชาชนใช้งานบ่อยที่สุด</div>
+      </div>
+    </div>
+  </div>
+  <div class="quick-grid">
+    <a class="quick-card" href="#">
+      <div class="quick-icon">📋</div>
+      <div class="quick-label">ยื่นแบบภาษีออนไลน์</div>
+    </a>
+    <a class="quick-card" href="#">
+      <div class="quick-icon">🔍</div>
+      <div class="quick-label">ตรวจสลากกินแบ่ง</div>
+    </a>
+    <a class="quick-card" href="#">
+      <div class="quick-icon">💊</div>
+      <div class="quick-label">เบิกค่ารักษาพยาบาล</div>
+    </a>
+    <a class="quick-card" href="#">
+      <div class="quick-icon">🏠</div>
+      <div class="quick-label">สินเชื่อ ธอส.</div>
+    </a>
+    <a class="quick-card" href="#">
+      <div class="quick-icon">📊</div>
+      <div class="quick-label">ข้อมูลงบประมาณ</div>
+    </a>
+    <a class="quick-card" href="#">
+      <div class="quick-icon">💰</div>
+      <div class="quick-label">ฝากเงิน ออมสิน</div>
+    </a>
+    <a class="quick-card" href="#">
+      <div class="quick-icon">🛃</div>
+      <div class="quick-label">พิธีการศุลกากร</div>
+    </a>
+    <a class="quick-card" href="#">
+      <div class="quick-icon">📑</div>
+      <div class="quick-label">จัดซื้อจัดจ้างภาครัฐ</div>
+    </a>
+    <a class="quick-card" href="#">
+      <div class="quick-icon">🏦</div>
+      <div class="quick-label">ธนาคารออมสิน</div>
+    </a>
+    <a class="quick-card" href="#">
+      <div class="quick-icon">📝</div>
+      <div class="quick-label">สมัครพนักงานรัฐ</div>
+    </a>
+  </div>
+
+  <!-- DEPARTMENTS -->
+  <div class="section-head">
+    <div class="section-head-left">
+      <div class="section-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+      </div>
+      <div>
+        <div class="section-title">หน่วยงานในสังกัด</div>
+        <div class="section-sub">กรม รัฐวิสาหกิจ และองค์กรในกำกับ</div>
+      </div>
+    </div>
+    <a class="see-all" href="#">ดูทั้งหมด →</a>
+  </div>
+
+  <!-- TABS -->
+  <div class="tabs">
+    <button class="tab-btn active" onclick="showTab(this,'dept-all')">ทั้งหมด</button>
+    <button class="tab-btn" onclick="showTab(this,'dept-dept')">กรมและสำนักงาน</button>
+    <button class="tab-btn" onclick="showTab(this,'dept-soe')">รัฐวิสาหกิจ</button>
+    <button class="tab-btn" onclick="showTab(this,'dept-org')">องค์กรในกำกับ</button>
+  </div>
+
+  <div id="dept-all" class="tab-content">
+    <div class="dept-grid">
+      <a class="dept-card" href="https://www.rd.go.th" style="--dept-color:#0D5E8C;--dept-bg:#E6F1FB;--dept-text:#0D5E8C;">
+        <div class="dept-icon" style="background:#0D5E8C;">สร</div>
+        <div class="dept-name">กรมสรรพากร</div>
+        <div class="dept-abbr">Revenue Department</div>
+        <span class="dept-badge">กรม</span>
+      </a>
+      <a class="dept-card" href="https://www.excise.go.th" style="--dept-color:#6B3FA0;--dept-bg:#EDE8F8;--dept-text:#6B3FA0;">
+        <div class="dept-icon" style="background:#6B3FA0;">สส</div>
+        <div class="dept-name">กรมสรรพสามิต</div>
+        <div class="dept-abbr">Excise Department</div>
+        <span class="dept-badge">กรม</span>
+      </a>
+      <a class="dept-card" href="https://www.customs.go.th" style="--dept-color:#1A6B4A;--dept-bg:#E0F2EF;--dept-text:#1A6B4A;">
+        <div class="dept-icon" style="background:#1A6B4A;">ศก</div>
+        <div class="dept-name">กรมศุลกากร</div>
+        <div class="dept-abbr">Customs Department</div>
+        <span class="dept-badge">กรม</span>
+      </a>
+      <a class="dept-card" href="https://www.cgd.go.th" style="--dept-color:#8B4513;--dept-bg:#F5E6D8;--dept-text:#8B4513;">
+        <div class="dept-icon" style="background:#8B4513;">บก</div>
+        <div class="dept-name">กรมบัญชีกลาง</div>
+        <div class="dept-abbr">Comptroller General's Dept</div>
+        <span class="dept-badge">กรม</span>
+      </a>
+      <a class="dept-card" href="https://www.pdmo.go.th" style="--dept-color:#C9A84C;--dept-bg:#FBF2D9;--dept-text:#8B6914;">
+        <div class="dept-icon" style="background:#C9A84C;">บห</div>
+        <div class="dept-name">สำนักบริหารหนี้สาธารณะ</div>
+        <div class="dept-abbr">PDMO</div>
+        <span class="dept-badge">สำนักงาน</span>
+      </a>
+      <a class="dept-card" href="https://www.fpo.go.th" style="--dept-color:#2E6DA4;--dept-bg:#E8F1FA;--dept-text:#2E6DA4;">
+        <div class="dept-icon" style="background:#2E6DA4;">คง</div>
+        <div class="dept-name">สำนักงานเศรษฐกิจการคลัง</div>
+        <div class="dept-abbr">Fiscal Policy Office</div>
+        <span class="dept-badge">สำนักงาน</span>
+      </a>
+      <a class="dept-card" href="https://www.glo.or.th" style="--dept-color:#0D6B3E;--dept-bg:#E0F5EB;--dept-text:#0D6B3E;">
+        <div class="dept-icon" style="background:#0D6B3E;">สก</div>
+        <div class="dept-name">สำนักงานสลากกินแบ่งรัฐบาล</div>
+        <div class="dept-abbr">Government Lottery Office</div>
+        <span class="dept-badge">รัฐวิสาหกิจ</span>
+      </a>
+      <a class="dept-card" href="https://www.gsb.or.th" style="--dept-color:#7B1FA2;--dept-bg:#F0E8F8;--dept-text:#7B1FA2;">
+        <div class="dept-icon" style="background:#7B1FA2;">อส</div>
+        <div class="dept-name">ธนาคารออมสิน</div>
+        <div class="dept-abbr">Government Savings Bank</div>
+        <span class="dept-badge">รัฐวิสาหกิจ</span>
+      </a>
+      <a class="dept-card" href="https://www.ghbank.co.th" style="--dept-color:#C62828;--dept-bg:#FAE8E8;--dept-text:#C62828;">
+        <div class="dept-icon" style="background:#C62828;">ธอ</div>
+        <div class="dept-name">ธนาคารอาคารสงเคราะห์</div>
+        <div class="dept-abbr">Government Housing Bank</div>
+        <span class="dept-badge">รัฐวิสาหกิจ</span>
+      </a>
+      <a class="dept-card" href="https://www.baac.or.th" style="--dept-color:#1B5E20;--dept-bg:#E3F5E4;--dept-text:#1B5E20;">
+        <div class="dept-icon" style="background:#1B5E20;">กก</div>
+        <div class="dept-name">ธ.ก.ส.</div>
+        <div class="dept-abbr">Bank for Agriculture & Agri Co-op</div>
+        <span class="dept-badge">รัฐวิสาหกิจ</span>
+      </a>
+      <a class="dept-card" href="https://www.sme.go.th" style="--dept-color:#E65100;--dept-bg:#FBE9E0;--dept-text:#E65100;">
+        <div class="dept-icon" style="background:#E65100;">เอ</div>
+        <div class="dept-name">ธนาคารพัฒนาวิสาหกิจ SME</div>
+        <div class="dept-abbr">SME Development Bank</div>
+        <span class="dept-badge">รัฐวิสาหกิจ</span>
+      </a>
+      <a class="dept-card" href="https://www.exim.go.th" style="--dept-color:#006064;--dept-bg:#E0F3F4;--dept-text:#006064;">
+        <div class="dept-icon" style="background:#006064;">เอ็ก</div>
+        <div class="dept-name">ธนาคารเพื่อการส่งออกและนำเข้า</div>
+        <div class="dept-abbr">EXIM Bank</div>
+        <span class="dept-badge">รัฐวิสาหกิจ</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- SERVICES -->
+  <div class="section-head">
+    <div class="section-head-left">
+      <div class="section-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      </div>
+      <div>
+        <div class="section-title">ระบบบริการออนไลน์</div>
+        <div class="section-sub">ระบบให้บริการจากหน่วยงานในสังกัด</div>
+      </div>
+    </div>
+    <a class="see-all" href="#">ดูทั้งหมด →</a>
+  </div>
+  <div class="services-grid">
+    <a class="service-card" href="#" style="border-left: 3px solid #0D5E8C;">
+      <div class="service-ico" style="background:#E6F1FB;">📲</div>
+      <div class="service-content">
+        <div class="service-title">e-Filing กรมสรรพากร</div>
+        <div class="service-desc">ยื่นแบบภาษีเงินได้บุคคลธรรมดา นิติบุคคล และภาษีมูลค่าเพิ่มผ่านระบบออนไลน์</div>
+        <span class="service-tag" style="background:#E6F1FB;color:#0D5E8C;">กรมสรรพากร</span>
+      </div>
+    </a>
+    <a class="service-card" href="#" style="border-left: 3px solid #8B4513;">
+      <div class="service-ico" style="background:#F5E6D8;">💼</div>
+      <div class="service-content">
+        <div class="service-title">GFMIS Web Online</div>
+        <div class="service-desc">ระบบบริหารการเงินการคลังภาครัฐแบบอิเล็กทรอนิกส์ กรมบัญชีกลาง</div>
+        <span class="service-tag" style="background:#F5E6D8;color:#8B4513;">กรมบัญชีกลาง</span>
+      </div>
+    </a>
+    <a class="service-card" href="#" style="border-left: 3px solid #1A6B4A;">
+      <div class="service-ico" style="background:#E0F2EF;">🚢</div>
+      <div class="service-content">
+        <div class="service-title">NSW - National Single Window</div>
+        <div class="service-desc">ระบบเชื่อมโยงข้อมูลสำหรับการนำเข้า-ส่งออก กรมศุลกากร</div>
+        <span class="service-tag" style="background:#E0F2EF;color:#1A6B4A;">กรมศุลกากร</span>
+      </div>
+    </a>
+    <a class="service-card" href="#" style="border-left: 3px solid #C9A84C;">
+      <div class="service-ico" style="background:#FBF2D9;">📈</div>
+      <div class="service-content">
+        <div class="service-title">ระบบ e-GP จัดซื้อจัดจ้าง</div>
+        <div class="service-desc">ระบบการจัดซื้อจัดจ้างภาครัฐด้วยระบบอิเล็กทรอนิกส์</div>
+        <span class="service-tag" style="background:#FBF2D9;color:#8B6914;">กรมบัญชีกลาง</span>
+      </div>
+    </a>
+    <a class="service-card" href="#" style="border-left: 3px solid #0D6B3E;">
+      <div class="service-ico" style="background:#E0F5EB;">🎰</div>
+      <div class="service-content">
+        <div class="service-title">ตรวจสลากออนไลน์</div>
+        <div class="service-desc">ตรวจผลรางวัลสลากกินแบ่งรัฐบาล ค้นหาผู้โชคดี และจำหน่ายออนไลน์</div>
+        <span class="service-tag" style="background:#E0F5EB;color:#0D6B3E;">สำนักงานสลากฯ</span>
+      </div>
+    </a>
+    <a class="service-card" href="#" style="border-left: 3px solid #8B4513;">
+      <div class="service-ico" style="background:#F5E6D8;">💊</div>
+      <div class="service-content">
+        <div class="service-title">ระบบเบิกค่ารักษาพยาบาล</div>
+        <div class="service-desc">ตรวจสอบสิทธิและยื่นเรื่องเบิกค่ารักษาพยาบาลข้าราชการและบุคลากรภาครัฐ</div>
+        <span class="service-tag" style="background:#F5E6D8;color:#8B4513;">กรมบัญชีกลาง</span>
+      </div>
+    </a>
+  </div>
+
+  <!-- ALERT -->
+  <div class="alert-strip">
+    <div class="alert-strip-icon">!</div>
+    <div>
+      <div class="alert-strip-title">ประกาศสำคัญ: กำหนดส่งงบการเงินประจำปี 2567</div>
+      <div class="alert-strip-text">ส่วนราชการและรัฐวิสาหกิจต้องส่งงบการเงินประจำปีงบประมาณ พ.ศ. 2567 ภายใน 30 พฤศจิกายน 2568 ผ่านระบบ GFMIS</div>
+    </div>
+  </div>
+
+  <!-- NEWS -->
+  <div class="section-head">
+    <div class="section-head-left">
+      <div class="section-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+      </div>
+      <div>
+        <div class="section-title">ข่าวประชาสัมพันธ์</div>
+        <div class="section-sub">ข่าวสารและกิจกรรมจากหน่วยงานในสังกัด</div>
+      </div>
+    </div>
+    <a class="see-all" href="#">ดูทั้งหมด →</a>
+  </div>
+
+  <div class="news-grid">
+    <a class="news-featured" href="#">
+      <div class="news-img">
+        <span class="news-img-icon">🏛️</span>
+        <div class="news-img-overlay">
+          <span class="news-cat-badge">นโยบายการคลัง</span>
+        </div>
+      </div>
+      <div class="news-body">
+        <div class="news-meta">
+          <span>กระทรวงการคลัง</span>
+          <span class="news-dot"></span>
+          <span>13 มิถุนายน 2568</span>
+        </div>
+        <div class="news-title">กระทรวงการคลังประกาศนโยบายการคลังปีงบประมาณ 2569 มุ่งเน้นความยั่งยืนทางการคลังและการกระตุ้นเศรษฐกิจ</div>
+        <div class="news-excerpt">รัฐมนตรีว่าการกระทรวงการคลังเปิดเผยนโยบายการคลังประจำปีงบประมาณ พ.ศ. 2569 ที่มุ่งเน้นการรักษาเสถียรภาพทางการคลัง ควบคู่กับการส่งเสริมการลงทุนและยกระดับคุณภาพชีวิตประชาชน...</div>
+      </div>
+    </a>
+    <div class="news-list">
+      <a class="news-item" href="#">
+        <div class="news-item-date">
+          <div class="news-item-date-day">11</div>
+          <div class="news-item-date-month">มิ.ย. 68</div>
+        </div>
+        <div class="news-item-content">
+          <div class="news-item-title">กรมสรรพากรขยายเวลาการยื่นแบบภาษีเงินได้บุคคลธรรมดา</div>
+          <div class="news-item-tag">กรมสรรพากร</div>
+        </div>
+      </a>
+      <a class="news-item" href="#">
+        <div class="news-item-date">
+          <div class="news-item-date-day">09</div>
+          <div class="news-item-date-month">มิ.ย. 68</div>
+        </div>
+        <div class="news-item-content">
+          <div class="news-item-title">กรมบัญชีกลางปรับปรุงระเบียบค่าใช้จ่ายในการเดินทางไปราชการ</div>
+          <div class="news-item-tag">กรมบัญชีกลาง</div>
+        </div>
+      </a>
+      <a class="news-item" href="#">
+        <div class="news-item-date">
+          <div class="news-item-date-day">07</div>
+          <div class="news-item-date-month">มิ.ย. 68</div>
+        </div>
+        <div class="news-item-content">
+          <div class="news-item-title">ธ.ก.ส. อนุมัติสินเชื่อเกษตรกรรุ่นใหม่ วงเงิน 5,000 ล้านบาท</div>
+          <div class="news-item-tag">ธนาคาร ธ.ก.ส.</div>
+        </div>
+      </a>
+      <a class="news-item" href="#">
+        <div class="news-item-date">
+          <div class="news-item-date-day">05</div>
+          <div class="news-item-date-month">มิ.ย. 68</div>
+        </div>
+        <div class="news-item-content">
+          <div class="news-item-title">กรมศุลกากรเปิดตัวระบบ Smart Customs 2.0 อำนวยความสะดวกนักธุรกิจ</div>
+          <div class="news-item-tag">กรมศุลกากร</div>
+        </div>
+      </a>
+      <a class="news-item" href="#">
+        <div class="news-item-date">
+          <div class="news-item-date-day">02</div>
+          <div class="news-item-date-month">มิ.ย. 68</div>
+        </div>
+        <div class="news-item-content">
+          <div class="news-item-title">ธนาคารออมสินออกผลิตภัณฑ์เงินฝากดอกเบี้ยสูงสำหรับผู้สูงอายุ</div>
+          <div class="news-item-tag">ธนาคารออมสิน</div>
+        </div>
+      </a>
+    </div>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand-name">กระทรวงการคลัง</div>
+        <div class="footer-brand-desc" style="margin-bottom:12px;">ถนนพระราม 6 แขวงสามเสนใน เขตพญาไท กรุงเทพมหานคร 10400<br>โทรศัพท์: 0-2273-9021-25<br>e-Mail: webmaster@mof.go.th</div>
+        <div style="font-size:12px;color:rgba(255,255,255,0.4);">ลิขสิทธิ์ © 2568 กระทรวงการคลัง</div>
+      </div>
+      <div>
+        <div class="footer-col-title">หน่วยงานหลัก</div>
+        <ul class="footer-links">
+          <li><a href="#">กรมสรรพากร</a></li>
+          <li><a href="#">กรมสรรพสามิต</a></li>
+          <li><a href="#">กรมศุลกากร</a></li>
+          <li><a href="#">กรมบัญชีกลาง</a></li>
+          <li><a href="#">สำนักงาน สบน.</a></li>
+          <li><a href="#">สำนักงาน สศค.</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">รัฐวิสาหกิจ</div>
+        <ul class="footer-links">
+          <li><a href="#">ธนาคารออมสิน</a></li>
+          <li><a href="#">ธนาคาร ธอส.</a></li>
+          <li><a href="#">ธนาคาร ธ.ก.ส.</a></li>
+          <li><a href="#">ธนาคาร SME</a></li>
+          <li><a href="#">EXIM Bank</a></li>
+          <li><a href="#">สำนักงานสลากฯ</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">บริการออนไลน์</div>
+        <ul class="footer-links">
+          <li><a href="#">ยื่นภาษีออนไลน์</a></li>
+          <li><a href="#">ระบบ GFMIS</a></li>
+          <li><a href="#">ระบบ e-GP</a></li>
+          <li><a href="#">เบิกค่ารักษาพยาบาล</a></li>
+          <li><a href="#">ตรวจสลาก</a></li>
+          <li><a href="#">NSW Customs</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>เว็บไซต์นี้รองรับการแสดงผลด้วย Google Chrome, Firefox, Microsoft Edge เวอร์ชันล่าสุด</span>
+      <div style="display:flex;gap:16px;">
+        <a href="#">นโยบายความเป็นส่วนตัว</a>
+        <a href="#">คำถามที่พบบ่อย</a>
+        <a href="#">แผนผังเว็บไซต์</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+function showTab(btn, id) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+document.querySelectorAll('.dept-card, .service-card, .news-featured, .news-item, .quick-card').forEach(el => {
+  el.addEventListener('click', function(e) {
+    if (this.href && this.href !== '#' && !this.href.endsWith('#')) return;
+    e.preventDefault();
+  });
+});
+</script>
+</body>
+</html>
